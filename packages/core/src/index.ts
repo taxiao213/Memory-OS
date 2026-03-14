@@ -9,12 +9,7 @@ export * from './memory/MemoryManager.js';
 export * from './memory/MemoryStore.js';
 export * from './memory/types.js';
 
-export * from './knowledge/KnowledgeManager.js';
-export * from './knowledge/KnowledgeGraph.js';
 export * from './knowledge/types.js';
-
-export * from './sync/ObsidianSync.js';
-export * from './sync/SyncEngine.js';
 
 export * from './search/SearchEngine.js';
 export * from './search/types.js';

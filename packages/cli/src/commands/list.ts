@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { MemoryManager } from '@memory-os/core';
+import { MemoryManager, Memory } from '@memory-os/core';
 import chalk from 'chalk';
 
 export const listCommand = new Command('list')
@@ -38,7 +38,7 @@ export const listCommand = new Command('list')
       
       console.log(chalk.bold(`\n📝 Recent Memories (${recent.length}/${memories.length})\n`));
       
-      recent.forEach((memory, index) => {
+      recent.forEach((memory: Memory, index: number) => {
         console.log(chalk.cyan(`${index + 1}. ${memory.title}`));
         console.log(chalk.dim(`   Date: ${memory.date}`));
         console.log(chalk.dim(`   Tags: ${memory.tags.join(', ') || 'none'}`));

@@ -17,12 +17,12 @@ app.use(express.json());
 const memoryManager = new MemoryManager(process.cwd());
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
 // Memories routes
-app.get('/api/memories', async (req, res) => {
+app.get('/api/memories', async (_req, res) => {
   try {
     const memories = await memoryManager.getAll();
     res.json(memories);
@@ -91,7 +91,7 @@ app.get('/api/search', async (req, res) => {
 });
 
 // Stats endpoint
-app.get('/api/stats', async (req, res) => {
+app.get('/api/stats', async (_req, res) => {
   try {
     const stats = await memoryManager.getStats();
     res.json(stats);

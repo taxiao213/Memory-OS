@@ -13,7 +13,7 @@ export class MemoryStore {
   /**
    * Get the file path for a memory
    */
-  private getMemoryFilePath(date: string, id: string): string {
+  private getMemoryFilePath(date: string): string {
     const [year, month] = date.split('-');
     return path.join(this.basePath, year, month, `${date}.md`);
   }
@@ -25,7 +25,6 @@ export class MemoryStore {
     const content = await fs.readFile(filePath, 'utf-8');
     const { data, body } = parseFrontmatter(content);
     
-    const relativePath = path.relative(this.basePath, filePath);
     const id = path.basename(filePath, '.md');
     
     return {
@@ -54,7 +53,7 @@ export class MemoryStore {
    * Save a memory
    */
   async save(memory: Memory): Promise<void> {
-    const filePath = this.getMemoryFilePath(memory.date, memory.id);
+    const filePath = this.getMemoryFilePath(memory.date);
     const dir = path.dirname(filePath);
     
     await fs.mkdir(dir, { recursive: true });

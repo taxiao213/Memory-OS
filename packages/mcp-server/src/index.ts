@@ -101,13 +101,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     switch (name) {
       case 'create_memory': {
+        const contentStr = (args as any)?.content || '';
         const memory = await memoryManager.create({
           date: new Date().toISOString().split('T')[0],
-          title: args?.content.substring(0, 100) || 'Untitled',
-          content: args?.content || '',
-          tags: args?.tags || [],
-          project: args?.project,
-          priority: args?.priority as 'low' | 'medium' | 'high',
+          title: contentStr.substring(0, 100) || 'Untitled',
+          content: contentStr,
+          tags: (args as any)?.tags || [],
+          project: (args as any)?.project,
+          priority: (args as any)?.priority as 'low' | 'medium' | 'high',
         });
         
         return {

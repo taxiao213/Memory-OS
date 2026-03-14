@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { MemoryManager } from '@memory-os/core';
+import { MemoryManager, Memory } from '@memory-os/core';
 import chalk from 'chalk';
 
 export const searchCommand = new Command('search')
@@ -35,7 +35,7 @@ export const searchCommand = new Command('search')
       
       console.log(chalk.bold(`\n🔍 Search Results (${results.length})\n`));
       
-      results.forEach((memory, index) => {
+      results.forEach((memory: Memory, index: number) => {
         console.log(chalk.cyan(`${index + 1}. ${memory.title}`));
         console.log(chalk.dim(`   Date: ${memory.date}`));
         console.log(chalk.dim(`   Tags: ${memory.tags.join(', ') || 'none'}`));

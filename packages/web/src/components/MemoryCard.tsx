@@ -1,5 +1,5 @@
 import React from 'react';
-import { Memory } from '@memory-os/core';
+import type { Memory } from '@memory-os/core';
 
 interface MemoryCardProps {
   memory: Memory;
@@ -43,7 +43,7 @@ export const MemoryCard: React.FC<MemoryCardProps> = ({ memory, onClick }) => {
       
       {memory.tags.length > 0 && (
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {memory.tags.map(tag => (
+          {memory.tags.map((tag: string) => (
             <span
               key={tag}
               style={{

@@ -1,11 +1,8 @@
 import { Command } from 'commander';
 import { MemoryManager } from '@memory-os/core';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import ora from 'ora';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const addCommand = new Command('add')
   .description('Add a new memory')
@@ -19,7 +16,6 @@ export const addCommand = new Command('add')
     const spinner = ora('Adding memory...').start();
     
     try {
-      const configPath = path.join(process.env.HOME || '', '.config', 'memory-os');
       const memoryManager = new MemoryManager(path.join(process.cwd(), 'memories'));
       
       const tags = options.tags ? options.tags.split(',').map((t: string) => t.trim()) : [];
