@@ -1,16 +1,33 @@
 {
   "name": "@memory-os/core",
   "version": "0.1.0",
-  "private": true,
+  "description": "MemoryOS Core - 记忆管理核心库",
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "lint": "eslint src --ext .ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "memory-os",
+    "memory-management",
+    "knowledge-base"
+  ],
+  "author": "MemoryOS Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/memory-os/memory-os.git",
+    "directory": "packages/core"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

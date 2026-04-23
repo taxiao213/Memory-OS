@@ -1,29 +1,34 @@
 {
   "name": "memory-os",
   "version": "0.1.0",
-  "private": true,
-  "description": "A personal memory management system with AI-powered knowledge organization",
+  "type": "module",
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "test": "turbo run test",
-    "clean": "turbo run clean",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
-  },
-  "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^7.0.0",
-    "eslint": "^8.57.0",
-    "prettier": "^3.2.5",
-    "turbo": "^2.0.0",
-    "typescript": "^5.4.0"
+    "web:start": "./manage-web.sh start",
+    "web:stop": "./manage-web.sh stop",
+    "web:restart": "./manage-web.sh restart",
+    "web:status": "./manage-web.sh status",
+    "web:logs": "./manage-web.sh logs",
+    "web:open": "./manage-web.sh open",
+    "server:start": "cd packages/server && node dist/app.js",
+    "server:build": "cd packages/server && npm run build",
+    "mcp:start": "cd packages/mcp-server && node dist/index.js",
+    "mcp:build": "cd packages/mcp-server && npm run build",
+    "dev": "npm run web:start",
+    "build": "npm run server:build && npm run mcp:build && cd packages/web && npm run build",
+    "clean": "rm -rf packages/*/dist .web-server.pid .web-server.log"
   },
   "workspaces": [
     "packages/*"
   ],
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "packageManager": "npm@10.0.0"
+  "keywords": [
+    "memory",
+    "os",
+    "ai",
+    "knowledge-base"
+  ],
+  "author": "MemoryOS Team",
+  "license": "MIT",
+  "optionalDependencies": {
+    "@rollup/rollup-darwin-arm64": "^4.60.1"
+  }
 }

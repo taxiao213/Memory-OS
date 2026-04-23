@@ -1,18 +1,28 @@
 {
   "name": "@memory-os/web",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "MemoryOS Web 界面 - 可视化的记忆管理系统",
   "type": "module",
+  "bin": {
+    "memory-os-web": "./bin/start.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "index.html",
+    "README.md"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.tsx",
     "test": "vitest run",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "start": "node bin/start.js",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@memory-os/core": "*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.0",
@@ -20,11 +30,14 @@
     "axios": "^1.6.7",
     "date-fns": "^3.3.0",
     "clsx": "^2.1.0",
-    "tailwind-merge": "^2.2.0"
+    "tailwind-merge": "^2.2.0",
+    "jszip": "^3.10.1",
+    "file-saver": "^2.0.5"
   },
   "devDependencies": {
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
+    "@types/file-saver": "^2.0.7",
     "@vitejs/plugin-react": "^4.2.1",
     "vite": "^5.1.0",
     "typescript": "^5.4.0",

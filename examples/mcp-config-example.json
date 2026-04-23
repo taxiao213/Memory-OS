@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/vscode-settings",
+  "_comment": "MemoryOS MCP 完整配置示例 - 复制到 .vscode/settings.json 使用",
+  
+  "mcpServers": {
+    "memory-os": {
+      "command": "node",
+      "args": ["/path/to/memory-os/packages/mcp-server/dist/index.js"],
+      
+      "_comment_env": "环境变量配置",
+      "env": {
+        "_comment_web": "=== Web 界面配置 ===",
+        "MEMORY_OS_WEB_ENABLED": "true",
+        "MEMORY_OS_WEB_CHECK": "true",
+        "MEMORY_OS_WEB_PORT": "5173",
+        "MEMORY_OS_WEB_HOST": "localhost",
+        "MEMORY_OS_WEB_TIMEOUT": "30000",
+        "MEMORY_OS_WEB_AUTO_OPEN": "false",
+        
+        "_comment_sync": "=== 数据同步配置 ===",
+        "MEMORY_OS_SYNC_ENABLED": "true",
+        "MEMORY_OS_SYNC_INTERVAL": "300000"
+      }
+    }
+  },
+
+  "_comment_docs": {
+    "配置说明": {
+      "Web 配置": {
+        "MEMORY_OS_WEB_ENABLED": "是否启用 Web 界面 (true/false)，默认 false",
+        "MEMORY_OS_WEB_CHECK": "是否检查 Web 服务状态 (true/false)，默认 true",
+        "MEMORY_OS_WEB_PORT": "Web 服务端口，默认 5173",
+        "MEMORY_OS_WEB_HOST": "Web 服务主机，默认 localhost",
+        "MEMORY_OS_WEB_TIMEOUT": "Web 服务超时时间(毫秒)，默认 30000",
+        "MEMORY_OS_WEB_AUTO_OPEN": "启动时是否自动打开浏览器 (true/false)，默认 false"
+      },
+      "同步配置": {
+        "MEMORY_OS_SYNC_ENABLED": "是否启用定时同步 (true/false)，默认 true",
+        "MEMORY_OS_SYNC_INTERVAL": "同步间隔时间(毫秒)，默认 300000 (5分钟)"
+      }
+    },
+    "功能说明": {
+      "定时同步": "MCP Server 会定时将对话记录同步到文件系统 (memories/ 目录)",
+      "实时展示": "Web 界面每 30 秒轮询一次数据更新",
+      "手动刷新": "Web 界面提供刷新按钮手动更新数据",
+      "来源检测": "自动检测 Trae/Claude Code/Cursor 等 IDE 环境"
+    },
+    "使用方式": {
+      "步骤1": "复制此配置到 .vscode/settings.json",
+      "步骤2": "修改 args 中的路径为实际路径",
+      "步骤3": "重启 IDE 或重新加载 MCP Server",
+      "步骤4": "访问 http://localhost:5173 查看 Web 界面"
+    }
+  }
+}

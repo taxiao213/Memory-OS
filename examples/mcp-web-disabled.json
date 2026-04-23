@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/vscode-settings",
+  "_comment": "方案 2: 禁用 Web 服务，仅使用 MCP 工具",
+  
+  "mcpServers": {
+    "memory-os": {
+      "command": "memory-os-mcp",
+      "args": [],
+      "env": {
+        "_comment_web": "=== Web 界面配置（已禁用）===",
+        "MEMORY_OS_WEB_ENABLED": "false",
+        "MEMORY_OS_WEB_CHECK": "false",
+        
+        "_comment_sync": "=== 数据同步配置（仍可启用）===",
+        "MEMORY_OS_SYNC_ENABLED": "true",
+        "MEMORY_OS_SYNC_INTERVAL": "300000"
+      }
+    }
+  }
+}

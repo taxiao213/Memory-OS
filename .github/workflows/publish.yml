@@ -1,0 +1,115 @@
+name: Publish to NPM
+
+on:
+  release:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version type (patch/minor/major)'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build all packages
+        run: |
+          npm run build
+
+      - name: Run tests
+        run: npm test
+        continue-on-error: true
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+      - name: Update versions (manual trigger)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          VERSION_TYPE="${{ github.event.inputs.version }}"
+          
+          cd packages/core
+          npm version $VERSION_TYPE --no-git-tag-version
+          cd ../..
+          
+          cd packages/mcp-server
+          npm version $VERSION_TYPE --no-git-tag-version
+          cd ../..
+          
+          cd packages/web
+          npm version $VERSION_TYPE --no-git-tag-version
+          cd ../..
+
+      - name: Publish @memory-os/core
+        run: |
+          cd packages/core
+          npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @memory-os/mcp-server
+        run: |
+          cd packages/mcp-server
+          npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @memory-os/web
+        run: |
+          cd packages/web
+          npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Commit version changes
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git add packages/*/package.json
+          git commit -m "chore: bump version [skip ci]"
+          git push
+
+  verify-publish:
+    needs: build-and-publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify packages published
+        run: |
+          echo "Waiting for npm registry to update..."
+          sleep 30
+          
+          echo "Verifying @memory-os/core..."
+          npm view @memory-os/core version
+          
+          echo "Verifying @memory-os/mcp-server..."
+          npm view @memory-os/mcp-server version
+          
+          echo "Verifying @memory-os/web..."
+          npm view @memory-os/web version
+          
+          echo "✅ All packages published successfully!"

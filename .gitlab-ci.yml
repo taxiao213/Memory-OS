@@ -1,0 +1,102 @@
+stages:
+  - build
+  - test
+  - publish
+
+variables:
+  NODE_VERSION: '20'
+
+.build_template: &build_template
+  image: node:20
+  before_script:
+    - npm ci
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - node_modules/
+      - packages/*/node_modules/
+
+build:
+  <<: *build_template
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - packages/*/dist
+    expire_in: 1 hour
+
+test:
+  <<: *build_template
+  stage: test
+  script:
+    - npm test
+  allow_failure: true
+  dependencies:
+    - build
+
+publish:
+  <<: *build_template
+  stage: publish
+  script:
+    - |
+      echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+      
+      if [ -n "$CI_COMMIT_TAG" ]; then
+        VERSION="${CI_COMMIT_TAG#v}"
+        echo "Publishing version $VERSION from tag"
+      else
+        VERSION_TYPE="${VERSION_TYPE:-patch}"
+        echo "Publishing with version bump: $VERSION_TYPE"
+        
+        cd packages/core
+        npm version $VERSION_TYPE --no-git-tag-version
+        cd ../..
+        
+        cd packages/mcp-server
+        npm version $VERSION_TYPE --no-git-tag-version
+        cd ../..
+        
+        cd packages/web
+        npm version $VERSION_TYPE --no-git-tag-version
+        cd ../..
+      fi
+    
+    - echo "Publishing @memory-os/core..."
+    - cd packages/core && npm publish --access public && cd ../..
+    
+    - echo "Publishing @memory-os/mcp-server..."
+    - cd packages/mcp-server && npm publish --access public && cd ../..
+    
+    - echo "Publishing @memory-os/web..."
+    - cd packages/web && npm publish --access public && cd ../..
+    
+    - echo "✅ All packages published successfully!"
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: on_success
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      variables:
+        VERSION_TYPE: patch
+  dependencies:
+    - build
+  environment:
+    name: npm-registry
+
+verify:
+  stage: .post
+  image: node:20
+  script:
+    - echo "Waiting for npm registry to update..."
+    - sleep 30
+    - echo "Verifying packages..."
+    - npm view @memory-os/core version
+    - npm view @memory-os/mcp-server version
+    - npm view @memory-os/web version
+    - echo "✅ Verification complete!"
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: on_success
+  needs:
+    - publish

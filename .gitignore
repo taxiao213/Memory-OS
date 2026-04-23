@@ -56,3 +56,18 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+
+# Runtime data
+.memoryos/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Test data
+packages/web/public/test-data.json
+
+# User data directories
+2026/
+
+# Accidental files
+packages/web/=

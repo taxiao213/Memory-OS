@@ -8,7 +8,7 @@ export interface Memory {
   title: string;
   content: string;
   tags: string[];
-  ai_source?: string;
+  source?: string;
   project?: string;
   priority?: 'low' | 'medium' | 'high';
   created: string;
@@ -18,7 +18,7 @@ export interface Memory {
 export interface MemoryMetadata {
   date: string;
   tags: string[];
-  ai_source?: string;
+  source?: string;
   project?: string;
   priority?: 'low' | 'medium' | 'high';
 }

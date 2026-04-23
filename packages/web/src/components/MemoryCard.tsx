@@ -1,5 +1,15 @@
 import React from 'react';
-import type { Memory } from '@memory-os/core';
+
+export interface Memory {
+  id: string
+  date: string
+  title: string
+  content: string
+  tags: string[]
+  project?: string
+  priority?: 'low' | 'medium' | 'high'
+  source?: string
+}
 
 interface MemoryCardProps {
   memory: Memory;

@@ -1,0 +1,84 @@
+{
+  "name": "Web 界面配置流程图",
+  "nodes": [
+    {
+      "id": "1",
+      "type": "text",
+      "content": "开始配置 Web 界面",
+      "position": { "x": 400, "y": 50 }
+    },
+    {
+      "id": "2",
+      "type": "text",
+      "content": "选择配置方式",
+      "position": { "x": 400, "y": 120 }
+    },
+    {
+      "id": "3a",
+      "type": "text",
+      "content": "MCP 配置（推荐）",
+      "position": { "x": 200, "y": 200 }
+    },
+    {
+      "id": "3b",
+      "type": "text",
+      "content": "Skill 配置",
+      "position": { "x": 600, "y": 200 }
+    },
+    {
+      "id": "4a",
+      "type": "text",
+      "content": "在 settings.json 中添加\nenv 配置",
+      "position": { "x": 200, "y": 280 }
+    },
+    {
+      "id": "4b",
+      "type": "text",
+      "content": "在 skill.yml 中添加\nconfig.web_interface",
+      "position": { "x": 600, "y": 280 }
+    },
+    {
+      "id": "5",
+      "type": "text",
+      "content": "设置 MEMORY_OS_WEB_ENABLED\n= true/false",
+      "position": { "x": 400, "y": 360 }
+    },
+    {
+      "id": "6",
+      "type": "text",
+      "content": "可选：配置其他参数\n(PORT, HOST, AUTO_OPEN)",
+      "position": { "x": 400, "y": 440 }
+    },
+    {
+      "id": "7",
+      "type": "text",
+      "content": "重启 IDE",
+      "position": { "x": 400, "y": 520 }
+    },
+    {
+      "id": "8",
+      "type": "text",
+      "content": "检查日志输出",
+      "position": { "x": 400, "y": 590 }
+    },
+    {
+      "id": "9",
+      "type": "text",
+      "content": "✅ 配置完成",
+      "position": { "x": 400, "y": 670 }
+    }
+  ],
+  "edges": [
+    { "from": "1", "to": "2" },
+    { "from": "2", "to": "3a" },
+    { "from": "2", "to": "3b" },
+    { "from": "3a", "to": "4a" },
+    { "from": "3b", "to": "4b" },
+    { "from": "4a", "to": "5" },
+    { "from": "4b", "to": "5" },
+    { "from": "5", "to": "6" },
+    { "from": "6", "to": "7" },
+    { "from": "7", "to": "8" },
+    { "from": "8", "to": "9" }
+  ]
+}

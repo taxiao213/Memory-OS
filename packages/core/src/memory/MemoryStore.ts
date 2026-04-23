@@ -1,6 +1,6 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import { Memory, MemoryMetadata, MemoryFilter } from './types.js';
+import { Memory, MemoryFilter } from './types.js';
 import { parseFrontmatter, stringifyFrontmatter } from '../utils/frontmatter.js';
 
 export class MemoryStore {
@@ -33,7 +33,7 @@ export class MemoryStore {
       title: this.extractTitle(body),
       content: body.trim(),
       tags: data.tags || [],
-      ai_source: data.ai_source,
+      source: data.source,
       project: data.project,
       priority: data.priority,
       created: data.created || new Date().toISOString(),
@@ -58,13 +58,14 @@ export class MemoryStore {
     
     await fs.mkdir(dir, { recursive: true });
     
-    const metadata: MemoryMetadata = {
+    const metadata: any = {
       date: memory.date,
-      tags: memory.tags,
-      ai_source: memory.ai_source,
-      project: memory.project,
-      priority: memory.priority,
+      tags: memory.tags || [],
     };
+    
+    if (memory.source) metadata.source = memory.source;
+    if (memory.project) metadata.project = memory.project;
+    if (memory.priority) metadata.priority = memory.priority;
     
     const content = stringifyFrontmatter(metadata, `# ${memory.title}\n\n${memory.content}`);
     await fs.writeFile(filePath, content, 'utf-8');
@@ -106,24 +107,36 @@ export class MemoryStore {
 
   /**
    * Find memory files
+   * Only matches files in format: YYYY/MM/YYYY-MM-DD*.md
    */
   private async findMemoryFiles(): Promise<string[]> {
     const files: string[] = [];
-    
+    const datePattern = /^\d{4}-\d{2}-\d{2}/; // Matches YYYY-MM-DD
+
     async function walk(dir: string): Promise<void> {
-      const entries = await fs.readdir(dir, { withFileTypes: true });
-      
-      for (const entry of entries) {
-        const fullPath = path.join(dir, entry.name);
-        
-        if (entry.isDirectory()) {
-          await walk(fullPath);
-        } else if (entry.isFile() && entry.name.endsWith('.md')) {
-          files.push(fullPath);
+      try {
+        const entries = await fs.readdir(dir, { withFileTypes: true });
+
+        for (const entry of entries) {
+          const fullPath = path.join(dir, entry.name);
+
+          if (entry.isDirectory()) {
+            // Only recurse into directories that look like years (4 digits) or months (2 digits)
+            if (/^\d{4}$/.test(entry.name) || /^\d{2}$/.test(entry.name)) {
+              await walk(fullPath);
+            }
+          } else if (entry.isFile() && entry.name.endsWith('.md')) {
+            // Only include files that start with a date pattern
+            if (datePattern.test(entry.name)) {
+              files.push(fullPath);
+            }
+          }
         }
+      } catch {
+        // Directory doesn't exist or can't be read
       }
     }
-    
+
     await walk(this.basePath);
     return files;
   }
@@ -167,14 +180,65 @@ export class MemoryStore {
     try {
       const files = await this.findMemoryFiles();
       const targetFile = files.find(file => path.basename(file, '.md') === id);
-      
+
       if (!targetFile) return false;
-      
+
       await fs.unlink(targetFile);
       return true;
     } catch (error) {
       console.error('Error deleting memory:', error);
       return false;
+    }
+  }
+
+  /**
+   * Get total storage size in bytes
+   */
+  async getStorageSize(): Promise<number> {
+    try {
+      const files = await this.findMemoryFiles();
+      let totalSize = 0;
+
+      for (const file of files) {
+        try {
+          const stats = await fs.stat(file);
+          totalSize += stats.size;
+        } catch {
+          // Skip files that can't be accessed
+        }
+      }
+
+      return totalSize;
+    } catch {
+      return 0;
+    }
+  }
+
+  /**
+   * Get available disk space in bytes
+   */
+  async getAvailableDiskSpace(): Promise<number> {
+    try {
+      const { execSync } = await import('child_process');
+      const platform = process.platform;
+
+      if (platform === 'darwin' || platform === 'linux') {
+        const output = execSync(`df -k "${this.basePath}" | tail -1`, { encoding: 'utf-8' });
+        const parts = output.trim().split(/\s+/);
+        // Available space is in the 4th column (in KB blocks)
+        const availableKB = parseInt(parts[3], 10);
+        return availableKB * 1024;
+      } else if (platform === 'win32') {
+        const output = execSync(`wmic logicaldisk where "DeviceID='${this.basePath.charAt(0)}:'" get FreeSpace`, { encoding: 'utf-8' });
+        const lines = output.trim().split('\n');
+        if (lines.length >= 2) {
+          return parseInt(lines[1].trim(), 10);
+        }
+      }
+
+      return 0;
+    } catch {
+      return 0;
     }
   }
 }

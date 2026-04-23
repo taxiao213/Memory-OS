@@ -1,9 +1,0 @@
-{
-  "enabled": true,
-  "vaultPath": "/path/to/your/obsidian/vault",
-  "memoriesFolder": "Memories",
-  "knowledgeFolder": "Knowledge",
-  "syncOnSave": false,
-  "conflictResolution": "newest-wins",
-  "backupBeforeSync": true
-}

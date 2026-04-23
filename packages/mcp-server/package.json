@@ -1,23 +1,49 @@
 {
   "name": "@memory-os/mcp-server",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "MemoryOS MCP Server - 为 AI 大模型提供记忆管理功能",
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "memory-os-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "lint": "eslint src --ext .ts",
     "test": "vitest run",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "memory-os",
+    "mcp",
+    "memory-management",
+    "ai-tools"
+  ],
+  "author": "MemoryOS Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/memory-os/memory-os.git",
+    "directory": "packages/mcp-server"
   },
   "dependencies": {
     "@memory-os/core": "*",
-    "@modelcontextprotocol/sdk": "^0.5.0"
+    "@modelcontextprotocol/sdk": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "vitest": "^1.3.0"
+    "vitest": "^1.3.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
