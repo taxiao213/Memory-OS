@@ -26,10 +26,20 @@ MemoryOS 是一个基于 MCP 协议的 AI 记忆管理系统，目前支持 **Cl
 - 优先级管理
 - 项目分类
 
+![](./screenshots/memory_03.png)
+
+![](./screenshots/memory_04.png)
+
 ### 📅 日历视图
 - 月视图、周视图、日视图
 - 点击日期查看当天记忆
 - 记忆数量统计
+
+![](./screenshots/memory_02_02.png)
+
+![](./screenshots/memory_02_01.png)
+
+![memory_02](./screenshots/memory_02.png)
 
 ### 📊 仪表盘
 - 总记忆数统计
@@ -38,15 +48,21 @@ MemoryOS 是一个基于 MCP 协议的 AI 记忆管理系统，目前支持 **Cl
 - 存储空间监控
 - 可用磁盘空间
 
+![](./screenshots/memory_01.png)
+
 ### 🔄 Obsidian 同步
 - 导出记忆到 Obsidian
 - 从 Obsidian 导入笔记
 - 内容哈希去重
 
+![](./screenshots/memory_05.png)
+
 ### 🔍 搜索功能
 - 全文搜索
 - 标签筛选
 - 项目筛选
+
+![](./screenshots/memory_06.png)
 
 ### 🌐 多语言支持
 - 中文（简体）
@@ -170,6 +186,8 @@ npm run dev            # 监听模式
 
 - **GitHub**: [github.com/taxiao213/Memory-OS](https://github.com/taxiao213/Memory-OS)
 - **微信公众号**: 他晓
+
+<img src="./screenshots/qrcode_gzh.jpg" alt="qrcode_gzh" style="zoom:50%;" />
 
 ---
 
